@@ -172,7 +172,7 @@ main{margin-left:var(--rail);min-height:100%}
   } else {
     hero.innerHTML = room(7, 1600, 900);
   }
-  if (VIDEO.file || VIDEO.youtube || VIDEO.vimeo) hero.nextElementSibling.remove();
+  if (VIDEO.file || VIDEO.youtube || VIDEO.vimeo) { hero.nextElementSibling.remove(); hero.style.background = "transparent"; }
   $("list").innerHTML = works.map((w) => `<li><a href="#${w.id}">${esc(w.t)}</a></li>`).join("");
 
   const shapes = ["3/4", "3/4", "16/9", "3/4", "3/4", "1/1"];
