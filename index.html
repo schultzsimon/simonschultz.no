@@ -67,6 +67,10 @@ main{margin-left:var(--rail);min-height:100%}
 .about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}
 .about dt{color:var(--soft);white-space:nowrap}
 .about dd{margin:0}
+.cvh{font-size:17px;font-weight:500;margin:2.2em 0 .6em}
+.cvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}
+.cvl .y{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.cvl{grid-template-columns:minmax(0,1fr);gap:0}.cvl .y{margin-top:8px}}
 @media(max-width:720px){
   :root{--rail:0px}
   .rail{position:sticky;top:0;width:auto;flex-direction:row;padding:10px 16px;border-bottom:1px solid var(--ph)}
@@ -113,10 +117,11 @@ main{margin-left:var(--rail);min-height:100%}
         <div class="gap"></div>
         <dl>
           <dt>Email</dt><dd><a href="mailto:post@simonschultz.no">post@simonschultz.no</a> <span class="ph">(placeholder)</span></dd>
-          <dt>Instagram</dt><dd><a href="https://instagram.com/">@username</a> <span class="ph">(placeholder)</span></dd>
           <dt>Exhibitions</dt><dd>2026, Title, Venue, City<br>2025, Group show, Venue, City <span class="ph">(sample)</span></dd>
-          <dt>Education</dt><dd>School, year <span class="ph">(sample)</span></dd>
+          
         </dl>
+        <h2 class="cvh">Education and courses</h2>
+        <div class="cvl"><span class="y">2024–(2028)</span><span>MA in Performing Arts, Iceland University of the Arts (Listaháskóli Íslands)</span><span class="y">2022–2024</span><span>BA in New Media Music Composition, Iceland University of the Arts</span><span class="y">2025</span><span>Course in creative process for performing arts with Icelandic Love Corporation, IS</span><span class="y">2023</span><span>Machine Learning for Musicians and Artists, online course with Rebecca Fiebrink, kadenze.com</span><span class="y">2022</span><span>Live coding course with Strudel, led by Jack Armitage, Reykjavík, IS</span><span class="y">2021</span><span>FluCoMa Summer Workshop: music-making with machine listening and machine learning in Max/MSP, SuperCollider and Pure Data</span><span class="y">2011–2013</span><span>Two-year programme in music composition, Gotland School of Music Composition (Gotlands tonsättarskola), Visby, SE</span><span class="y">2008</span><span>Vocal improvisation workshop with Phil Minton, Oslo, NO</span><span class="y">2006–2007</span><span>Art school with a focus on sound art, Prosjektskolen, Oslo, NO</span><span class="y">2006</span><span>Workshop in extended vocal techniques with Arrington de Dionyso, Instal Festival, Glasgow, UK</span></div>
       </div>
     </div>
   </section>
