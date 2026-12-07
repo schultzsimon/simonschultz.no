@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simon Schultz</title>
-<meta name="description" content="Simon Schultz, kunstner. Arbeider og om.">
+<meta name="description" content="Simon Schultz, artist. Work and about.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -85,13 +85,13 @@ main{margin-left:var(--rail);min-height:100%}
 </style>
 </head>
 <body>
-<nav class="rail" aria-label="Hovedmeny">
-  <a href="#arbeider" id="nav-work">Kunstnerisk praksis</a>
-  <a href="#om" id="nav-about">Om</a>
+<nav class="rail" aria-label="Main menu">
+  <a href="#work" id="nav-work">Artistic practice</a>
+  <a href="#about" id="nav-about">About</a>
 </nav>
 
-<aside class="menu" id="menu" aria-label="Arbeider">
-  <button type="button" id="close" aria-label="Lukk">&larr;</button>
+<aside class="menu" id="menu" aria-label="Works">
+  <button type="button" id="close" aria-label="Close">&larr;</button>
   <ol id="list"></ol>
 </aside>
 
@@ -99,25 +99,25 @@ main{margin-left:var(--rail);min-height:100%}
   <section class="view" id="v-start" aria-label="Start">
     <figure class="hero" style="margin:0">
       <div class="img" id="hero"></div>
-      <p class="ph">Plassholder. Her kommer videoen din.</p>
+      <p class="ph">Placeholder. Your video goes here.</p>
     </figure>
   </section>
 
   <section class="view" id="v-proj"></section>
 
-  <section class="view" id="v-om">
+  <section class="view" id="v-about">
     <div class="about">
-      <div class="pic">Portrett<br>(plass&shy;holder)</div>
+      <div class="pic">Portrait<br>(place&shy;holder)</div>
       <div class="txt">
-        <p class="ph">Plassholdertekst. Bytt ut med din egen.</p>
-        <p>Simon Schultz er kunstner og bor og arbeider i Norge. Her skriver du noen avsnitt om praksisen din: hva du lager, hvilke materialer og metoder du bruker, og hvilke spørsmål som går igjen i arbeidet.</p>
-        <p>Et nytt avsnitt kan handle om bakgrunn, utdanning eller hva du arbeider med akkurat nå. Teksten kan stå i første eller tredje person, det du synes passer best.</p>
+        <p class="ph">Placeholder text. Replace with your own.</p>
+        <p>Simon Schultz is an artist living and working in Norway. Write a few paragraphs here about your practice: what you make, the materials and methods you use, and the questions that keep returning in your work.</p>
+        <p>Another paragraph can cover your background, education or what you are working on right now. Write in the first or third person, whichever feels right.</p>
         <div class="gap"></div>
         <dl>
-          <dt>E-post</dt><dd><a href="mailto:post@simonschultz.no">post@simonschultz.no</a> <span class="ph">(plassholder)</span></dd>
-          <dt>Instagram</dt><dd><a href="https://instagram.com/">@brukernavn</a> <span class="ph">(plassholder)</span></dd>
-          <dt>Utstillinger</dt><dd>2026, Tittel, Sted, By<br>2025, Gruppeutstilling, Sted, By <span class="ph">(eksempel)</span></dd>
-          <dt>Utdanning</dt><dd>Skole, år <span class="ph">(eksempel)</span></dd>
+          <dt>Email</dt><dd><a href="mailto:post@simonschultz.no">post@simonschultz.no</a> <span class="ph">(placeholder)</span></dd>
+          <dt>Instagram</dt><dd><a href="https://instagram.com/">@username</a> <span class="ph">(placeholder)</span></dd>
+          <dt>Exhibitions</dt><dd>2026, Title, Venue, City<br>2025, Group show, Venue, City <span class="ph">(sample)</span></dd>
+          <dt>Education</dt><dd>School, year <span class="ph">(sample)</span></dd>
         </dl>
       </div>
     </div>
@@ -126,13 +126,13 @@ main{margin-left:var(--rail);min-height:100%}
 
 <script>
 {
-  // Sample works: replace titles, text and images (use <img src="bilder/...jpg" alt="..."> in place of the drawn placeholders).
+  // Sample works: replace titles, text and images (use <img src="images/...jpg" alt="..."> in place of the drawn placeholders).
   const works = [
-    {id:"verk-1", t:"Arbeidstittel I", m:"Installasjon", v:"Sted, By, 2026", d:["Kort beskrivelse av verket: hva det er, hvordan det ble til og hva det handler om. To til fire setninger holder.","Et andre avsnitt kan beskrive materialer, mål eller hvordan verket ble vist."], n:5, seed:3},
-    {id:"verk-2", t:"Arbeidstittel II", m:"Performance", v:"Sted, By, 2025", d:["Kort beskrivelse av verket. Bytt ut med din egen tekst."], n:4, seed:11},
-    {id:"verk-3", t:"Arbeidstittel III", m:"Skulptur", v:"Sted, By, 2025", d:["Kort beskrivelse av verket. Bytt ut med din egen tekst."], n:3, seed:23},
-    {id:"verk-4", t:"Arbeidstittel IV", m:"Video, 8 min", v:"Sted, By, 2024", d:["Kort beskrivelse av verket. Bytt ut med din egen tekst."], n:4, seed:37},
-    {id:"verk-5", t:"Arbeidstittel V", m:"Tegning", v:"Sted, By, 2023", d:["Kort beskrivelse av verket. Bytt ut med din egen tekst."], n:6, seed:51}
+    {id:"work-1", t:"Working title I", m:"Installation", v:"Venue, City, 2026", d:["A short description of the work: what it is, how it came about and what it is about. Two to four sentences is enough.","A second paragraph can describe materials, dimensions or how the work was shown."], n:5, seed:3},
+    {id:"work-2", t:"Working title II", m:"Performance", v:"Venue, City, 2025", d:["A short description of the work. Replace with your own text."], n:4, seed:11},
+    {id:"work-3", t:"Working title III", m:"Sculpture", v:"Venue, City, 2025", d:["A short description of the work. Replace with your own text."], n:3, seed:23},
+    {id:"work-4", t:"Working title IV", m:"Video, 8 min", v:"Venue, City, 2024", d:["A short description of the work. Replace with your own text."], n:4, seed:37},
+    {id:"work-5", t:"Working title V", m:"Drawing", v:"Venue, City, 2023", d:["A short description of the work. Replace with your own text."], n:6, seed:51}
   ];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -143,7 +143,7 @@ main{margin-left:var(--rail);min-height:100%}
     const r = () => (s = s * 16807 % 2147483647) / 2147483647;
     const fy = H * (.62 + r() * .14), ox = W * (.3 + r() * .4), ow = W * (.06 + r() * .1), oh = H * (.12 + r() * .22);
     const hang = r() > .5, oy = hang ? fy - oh - H * (.12 + r() * .15) : fy - oh;
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plassholderbilde">
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder image">
       <defs><linearGradient id="w${seed}" x1="0" x2="1"><stop offset="0" stop-color="#cfd0cd"/><stop offset="1" stop-color="#ecedea"/></linearGradient>
       <linearGradient id="f${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9b98"/><stop offset="1" stop-color="#6f706d"/></linearGradient></defs>
       <rect width="${W}" height="${fy}" fill="url(#w${seed})"/>
@@ -188,7 +188,7 @@ main{margin-left:var(--rail);min-height:100%}
         <h1>${esc(w.t)}</h1>
         <p class="meta">${esc(w.m)}<br>${esc(w.v)}</p>
         ${w.d.map((p) => `<p>${esc(p)}</p>`).join("")}
-        <p class="ph">Plassholder: tittel, tekst og bilder.</p>
+        <p class="ph">Placeholder: title, text and images.</p>
       </div>
       <div><div class="shots">${shots}</div>
       <div class="next"><a href="#${prev.id}">&larr; ${esc(prev.t)}</a><a href="#${next.id}">${esc(next.t)} &rarr;</a></div></div>
@@ -203,13 +203,13 @@ main{margin-left:var(--rail);min-height:100%}
     $("nav-work").toggleAttribute("aria-current", false);
     $("nav-about").toggleAttribute("aria-current", false);
     for (const a of menu.querySelectorAll("a")) a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h);
-    if (h === "om") { show("v-om"); $("nav-about").setAttribute("aria-current", "page"); menu.classList.remove("open"); }
+    if (h === "about") { show("v-about"); $("nav-about").setAttribute("aria-current", "page"); menu.classList.remove("open"); }
     else if (i >= 0) { $("v-proj").innerHTML = proj(works[i], i); show("v-proj"); $("nav-work").setAttribute("aria-current", "page"); menu.classList.remove("open"); window.scrollTo(0, 0); }
-    else if (h === "arbeider") { if (!document.querySelector(".view.on")) show("v-start"); menu.classList.add("open"); $("nav-work").setAttribute("aria-current", "page"); }
+    else if (h === "work") { if (!document.querySelector(".view.on")) show("v-start"); menu.classList.add("open"); $("nav-work").setAttribute("aria-current", "page"); }
     else { show("v-start"); menu.classList.remove("open"); }
   };
-  $("close").addEventListener("click", () => { menu.classList.remove("open"); if (location.hash === "#arbeider") history.replaceState(null, "", location.pathname); });
-  $("nav-work").addEventListener("click", (e) => { if (location.hash === "#arbeider") { e.preventDefault(); menu.classList.toggle("open"); } });
+  $("close").addEventListener("click", () => { menu.classList.remove("open"); if (location.hash === "#work") history.replaceState(null, "", location.pathname); });
+  $("nav-work").addEventListener("click", (e) => { if (location.hash === "#work") { e.preventDefault(); menu.classList.toggle("open"); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu.classList.remove("open"); });
   window.addEventListener("hashchange", route);
   route();
