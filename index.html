@@ -167,7 +167,7 @@ main{margin-left:var(--rail);min-height:100%}
   } else if (VIDEO.youtube || VIDEO.vimeo) {
     const src = VIDEO.youtube
       ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(VIDEO.youtube)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(VIDEO.youtube)}&controls=0&playsinline=1&rel=0`
-      : `https://player.vimeo.com/video/${encodeURIComponent(VIDEO.vimeo)}?background=1&autoplay=1&loop=1&muted=1`;
+      : `https://player.vimeo.com/video/${encodeURIComponent(VIDEO.vimeo)}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&dnt=1`;
     hero.innerHTML = `<iframe src="${src}" title="Video" allow="autoplay; fullscreen; picture-in-picture" style="width:100%;height:100%;border:0"></iframe>`;
   } else {
     hero.innerHTML = room(7, 1600, 900);
