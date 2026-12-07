@@ -127,7 +127,6 @@ main{margin-left:var(--rail);min-height:100%}
         <div class="gap"></div>
         <dl>
           <dt>Email</dt><dd id="mail">schultzsimon (at) gmail (dot) com</dd>
-          <dt>Exhibitions</dt><dd>2026, Title, Venue, City<br>2025, Group show, Venue, City <span class="ph">(sample)</span></dd>
           
         </dl>
         <h2 class="cvh">Education</h2>
@@ -215,17 +214,20 @@ main{margin-left:var(--rail);min-height:100%}
     </div>`;
   };
 
+  // Set to true to bring back "Artistic practice" (menu link, work list and project pages).
+  const SHOW_WORKS = false;
+  if (!SHOW_WORKS) { $("nav-work").style.visibility = "hidden"; $("nav-work").setAttribute("tabindex", "-1"); $("nav-work").setAttribute("aria-hidden", "true"); }
   const menu = $("menu");
   const show = (v) => { for (const s of document.querySelectorAll(".view")) s.classList.toggle("on", s.id === v); };
   const route = () => {
     const h = location.hash.slice(1);
-    const i = works.findIndex((w) => w.id === h);
+    const i = SHOW_WORKS ? works.findIndex((w) => w.id === h) : -1;
     $("nav-work").toggleAttribute("aria-current", false);
     $("nav-about").toggleAttribute("aria-current", false);
     for (const a of menu.querySelectorAll("a")) a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h);
     if (h === "about") { show("v-about"); $("nav-about").setAttribute("aria-current", "page"); menu.classList.remove("open"); }
     else if (i >= 0) { $("v-proj").innerHTML = proj(works[i], i); show("v-proj"); $("nav-work").setAttribute("aria-current", "page"); menu.classList.remove("open"); window.scrollTo(0, 0); }
-    else if (h === "work") { if (!document.querySelector(".view.on")) show("v-start"); menu.classList.add("open"); $("nav-work").setAttribute("aria-current", "page"); }
+    else if (SHOW_WORKS && h === "work") { if (!document.querySelector(".view.on")) show("v-start"); menu.classList.add("open"); $("nav-work").setAttribute("aria-current", "page"); }
     else { show("v-start"); menu.classList.remove("open"); }
   };
   $("close").addEventListener("click", () => { menu.classList.remove("open"); if (location.hash === "#work") history.replaceState(null, "", location.pathname); });
