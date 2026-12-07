@@ -116,7 +116,7 @@ main{margin-left:var(--rail);min-height:100%}
         <p>I am an improviser and interdisciplinary artist producing sounding installations, performances and multichannel audio works.</p>
         <div class="gap"></div>
         <dl>
-          <dt>Email</dt><dd><a href="mailto:post@simonschultz.no">post@simonschultz.no</a> <span class="ph">(placeholder)</span></dd>
+          <dt>Email</dt><dd id="mail">schultzsimon (at) gmail (dot) com</dd>
           <dt>Exhibitions</dt><dd>2026, Title, Venue, City<br>2025, Group show, Venue, City <span class="ph">(sample)</span></dd>
           
         </dl>
@@ -176,6 +176,13 @@ main{margin-left:var(--rail);min-height:100%}
     hero.innerHTML = room(7, 1600, 900);
   }
   if (VIDEO.file || VIDEO.youtube || VIDEO.vimeo) { hero.nextElementSibling.remove(); hero.style.background = "transparent"; }
+  // Email is assembled here so the plain address never appears in the HTML (keeps scrapers out).
+  {
+    const m = String.fromCharCode(...[109, 111, 99, 46, 108, 105, 97, 109, 103, 64, 110, 111, 109, 105, 115, 122, 116, 108, 117, 104, 99, 115].reverse());
+    const a = document.createElement("a");
+    a.href = "mai" + "lto:" + m; a.textContent = m;
+    $("mail").replaceChildren(a);
+  }
   $("list").innerHTML = works.map((w) => `<li><a href="#${w.id}">${esc(w.t)}</a></li>`).join("");
 
   const shapes = ["3/4", "3/4", "16/9", "3/4", "3/4", "1/1"];
