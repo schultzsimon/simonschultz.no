@@ -160,15 +160,15 @@ main{margin-left:var(--rail);min-height:100%}
   //   youtube: the id from a YouTube link (youtube.com/watch?v=THIS_PART)
   //   vimeo:   the number from a Vimeo link (vimeo.com/THIS_NUMBER)
   //   file:    a video file in the repository, e.g. "video/forside.mp4" (MP4, ideally under 25 MB)
-  const VIDEO = {youtube: "", vimeo: "", file: ""};
+  const VIDEO = {youtube: "", vimeo: "1253265560", vimeoHash: "3f233eb330", file: ""};
   const hero = $("hero");
   if (VIDEO.file) {
     hero.innerHTML = `<video src="${esc(VIDEO.file)}" autoplay muted playsinline controls style="width:100%;height:100%;object-fit:cover"></video>`;
   } else if (VIDEO.youtube || VIDEO.vimeo) {
     const src = VIDEO.youtube
       ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(VIDEO.youtube)}?autoplay=1&mute=1&controls=1&playsinline=1&rel=0`
-      : `https://player.vimeo.com/video/${encodeURIComponent(VIDEO.vimeo)}?autoplay=1&muted=1&title=0&byline=0&portrait=0&dnt=1`;
-    hero.innerHTML = `<iframe src="${src}" title="Video" allow="autoplay; fullscreen; picture-in-picture" style="width:100%;height:100%;border:0"></iframe>`;
+      : `https://player.vimeo.com/video/${encodeURIComponent(VIDEO.vimeo)}?${VIDEO.vimeoHash ? "h=" + encodeURIComponent(VIDEO.vimeoHash) + "&" : ""}autoplay=1&muted=1&title=0&byline=0&portrait=0&dnt=1`;
+    hero.innerHTML = `<iframe src="${src}" title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" style="width:100%;height:100%;border:0"></iframe>`;
   } else {
     hero.innerHTML = room(7, 1600, 900);
   }
