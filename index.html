@@ -65,6 +65,8 @@ main{margin-left:var(--rail);min-height:100%}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;background:var(--bg)}
 .track::-webkit-scrollbar{display:none}
 .sl{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center}
+.solo{margin:0}
+.solo img{height:auto!important}
 .sl img,.sl video{width:100%;height:100%;object-fit:contain;background:var(--bg)}
 .cbar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
 .cbar button{all:unset;cursor:pointer;color:var(--ink);font-size:22px;padding:6px 10px;min-width:24px;text-align:center}
@@ -119,10 +121,7 @@ main{margin-left:var(--rail);min-height:100%}
 
   <section class="view" id="v-about">
     <div class="about">
-      <div class="car" aria-roledescription="carousel" aria-label="Photos">
-        <div class="track" id="track" tabindex="0"><figure class="sl"><img src="images/about/01.jpg" alt="Simon in a classroom with a chalkboard, organ and instruments" loading="eager" decoding="async"></figure><figure class="sl"><img src="images/about/02.jpg" alt="Selfie of Simon with three friends in front of a colourful projection" loading="lazy" decoding="async"></figure><figure class="sl"><img src="images/about/03.jpg" alt="Simon at a table with a bowl of pasta, a person bent over beside Simon" loading="lazy" decoding="async"></figure><figure class="sl"><img src="images/about/04.jpg" alt="Simon with a finger raised to the lips" loading="lazy" decoding="async"></figure><figure class="sl"><img src="images/about/05.jpg" alt="Lying on a daybed by a window, sheepskin on the back" loading="lazy" decoding="async"></figure><figure class="sl"><img src="images/about/06.jpg" alt="Simon and a collaborator at a table full of electronics in a studio" loading="lazy" decoding="async"></figure><figure class="sl"><img src="images/about/07.jpg" alt="Simon in a dark uniform behind a candlelit buffet" loading="lazy" decoding="async"></figure><figure class="sl"><img src="images/about/08.jpg" alt="Four people posing in front of a Korean Temple Food tent at night" loading="lazy" decoding="async"></figure><figure class="sl"><video src="video/about-01.mp4" poster="images/about/video-01-poster.jpg" controls playsinline preload="none" aria-label="Simon playing two wooden flutes outdoors"></video></figure></div>
-        <div class="cbar"><button type="button" id="prev" aria-label="Previous photo">&larr;</button><span id="count">1 / 9</span><button type="button" id="nextp" aria-label="Next photo">&rarr;</button></div>
-      </div>
+      <div class="car"><figure class="sl solo"><img src="images/about/01.jpg" alt="Simon in a classroom with a chalkboard, organ and instruments" loading="eager" decoding="async"></figure></div>
       <div class="txt">
         <p>I am an improviser and interdisciplinary artist producing sounding installations, performances and multichannel audio works.</p>
         <div class="gap"></div>
@@ -193,16 +192,6 @@ main{margin-left:var(--rail);min-height:100%}
     const a = document.createElement("a");
     a.href = "mai" + "lto:" + m; a.textContent = m;
     $("mail").replaceChildren(a);
-  }
-  // About carousel
-  {
-    const tr = $("track"), n = tr.children.length;
-    const idx = () => Math.round(tr.scrollLeft / tr.clientWidth);
-    const go = (i) => tr.scrollTo({left: ((i + n) % n) * tr.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
-    $("prev").addEventListener("click", () => go(idx() - 1));
-    $("nextp").addEventListener("click", () => go(idx() + 1));
-    tr.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventDefault(); go(idx() - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(idx() + 1); } });
-    tr.addEventListener("scroll", () => { $("count").textContent = (idx() + 1) + " / " + n; for (const v of tr.querySelectorAll("video")) if (v.closest(".sl") !== tr.children[idx()]) v.pause(); }, {passive: true});
   }
   $("list").innerHTML = works.map((w) => `<li><a href="#${w.id}">${esc(w.t)}</a></li>`).join("");
 
